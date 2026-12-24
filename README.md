@@ -55,3 +55,12 @@ to Slack.  You can find the custom emojis in the
 [extras/emojis](extras/emojis) directory.  Customize your Slack emojis
 by uploading the PNG files with the names specified in
 [constants.go](constants.go).
+
+## GitHub Actions lockfile
+
+Every action used by the workflows is pinned to a commit in `.github/workflows/actions.lock`, and the `verify-lockfile` workflow fails if it is out of date. After adding a workflow or changing a `uses:` line, regenerate it and commit both together:
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock
+```

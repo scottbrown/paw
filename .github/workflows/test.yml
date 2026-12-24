@@ -7,9 +7,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: checkout the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
       - name: install go
-        uses: actions/setup-go@v2
+        uses: actions/setup-go@v2.2.0
         with:
           go-version-file: go.mod
       - name: run unit tests
